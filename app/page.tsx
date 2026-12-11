@@ -147,7 +147,8 @@ export default function Home() {
         <section className="field-result" aria-label="Client result">
           <div className="wrap">
             <MetaTag num="Field note" label="D2C cosmetics · 14 staff" />
-            <h2>Weekly admin fell from <em>37 hours to 6.</em></h2>
+            <h2 aria-label="Weekly admin fell from 37 hours to 6 hours"><span>37 hours</span> <i aria-hidden="true">→</i> <em>6 hours</em></h2>
+            <p className="result-caption">Weekly time spent on operations admin</p>
             <p>Quarterly stockouts fell from 11 to 1.</p>
             <details>
               <summary>Read the founder’s account</summary>

@@ -1463,3 +1463,60 @@
   .workflow-picker { grid-template-columns: 1fr; }
   .workflow-options { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* The sticky panel stays in the reading flow, then releases into the client result. */
+.inventory-track { min-width: 0; }
+.inventory-track::after { content: ""; display: block; height: clamp(210px, 38svh, 400px); }
+.inventory-track .reorder-demo { position: sticky; top: 80px; }
+.demo-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.demo-heading h2 { font-size: clamp(25px, 3vw, 46px); }
+.demo-heading > span { color: var(--accent); font-size: 12px; }
+.stock-sheet { width: 100%; margin-top: 22px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.stock-sheet th, .stock-sheet td { text-align: right; padding: 9px 0; border-bottom: 1px solid #47463e; }
+.stock-sheet th:first-child { text-align: left; }
+.stock-sheet th { font-weight: 400; }
+.stock-sheet thead, .purchase-order { font: 12px var(--font-jetbrains-mono), monospace; }
+.selected-stock td span { padding: 2px 6px; background: linear-gradient(var(--accent),var(--accent)) left / 0% 100% no-repeat; transition: background-size .32s, color .32s; }
+.other-stock { transition: opacity .35s; }
+.reorder-demo:not([data-stage="0"]) .other-stock { opacity: .32; }
+.reorder-demo:not([data-stage="0"]) .selected-stock td span { background-size: 100% 100%; color: var(--ink); }
+.stock-decision { margin-top: 18px; }
+.cover-track { display: flex; height: 4px; margin-bottom: 10px; background: #44433e; }
+.cover-track i { background: var(--paper); width: 60%; }
+.cover-track i + i { width: 40%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.reorder-demo:not([data-stage="0"]) .cover-track i + i { transform: scaleX(1); }
+.purchase-order { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; padding: 12px; margin-top: 14px; border: 1px solid var(--accent); color: var(--accent); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.reorder-demo[data-stage="2"] .purchase-order { opacity: 1; transform: none; }
+.field-result { padding-block: clamp(48px, 7vw, 100px); background: var(--ink); color: var(--paper); }
+.field-result h2 { font-size: clamp(42px, 8vw, 124px); letter-spacing: -.055em; }
+.field-result h2 i, .field-result h2 em { color: var(--accent); font-weight: 300; }
+.field-result .meta-tag, .field-result .num, .field-result .qrole { color: #c2c0b6; }
+.field-result .bar { background: #c2c0b6; }
+.field-result .quote, .field-result .qname { color: var(--paper); }
+.field-result .result-caption { font-size: 20px; margin-bottom: 12px; }
+.workflow-options { position: relative; }
+.workflow-options button { height: 60px; }
+.choice-marker { position: absolute; z-index: 1; pointer-events: none; width: 4px; height: 60px; background: var(--accent); transform: translateY(calc(var(--choice) * 100%)); transition: transform .22s ease-out; }
+@keyframes example-in { from { opacity: .45; transform: translateY(3px); } }
+.example-copy { animation: example-in .18s ease-out; }
+.process { position: relative; }
+.process::after { content: ""; pointer-events: none; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: left; }
+@keyframes process-line { from { transform: scaleX(0); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .process { view-timeline-name: --process; }
+    .process::after { animation: process-line auto linear both; animation-timeline: --process; animation-range: entry 10% cover 65%; }
+  }
+}
+@media (min-width: 1001px) and (min-height: 650px) {
+  .hero-grid > div:first-child { position: sticky; top: 80px; }
+}
+@media (max-width: 760px) {
+  .choice-marker { width: 50%; height: 60px; background: transparent; border-left: 4px solid var(--accent); transform: translate(calc(var(--column) * 100%), calc(var(--row) * 100%)); }
+  .process::after { inset: 0 auto 0 0; height: auto; width: 3px; transform-origin: top; animation-name: process-line-vertical; }
+  @keyframes process-line-vertical { from { transform: scaleY(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inventory-track::after { display: none; }
+  .inventory-track .reorder-demo, .hero-grid > div:first-child { position: static; }
+}
