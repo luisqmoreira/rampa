@@ -1480,13 +1480,6 @@
 .other-stock { transition: opacity .35s; }
 .reorder-demo:not([data-stage="0"]) .other-stock { opacity: .32; }
 .reorder-demo:not([data-stage="0"]) .selected-stock td span { background-size: 100% 100%; color: var(--ink); }
-.stock-decision { margin-top: 18px; }
-.cover-track { display: flex; height: 4px; margin-bottom: 10px; background: #44433e; }
-.cover-track i { background: var(--paper); width: 60%; }
-.cover-track i + i { width: 40%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
-.reorder-demo:not([data-stage="0"]) .cover-track i + i { transform: scaleX(1); }
-.purchase-order { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; padding: 12px; margin-top: 14px; border: 1px solid var(--accent); color: var(--accent); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
-.reorder-demo[data-stage="2"] .purchase-order { opacity: 1; transform: none; }
 .field-result { padding-block: clamp(48px, 7vw, 100px); background: var(--ink); color: var(--paper); }
 .field-result h2 { font-size: clamp(42px, 8vw, 124px); letter-spacing: -.055em; }
 .field-result h2 i, .field-result h2 em { color: var(--accent); font-weight: 300; }
@@ -1519,4 +1512,44 @@
 @media (prefers-reduced-motion: reduce) {
   .inventory-track::after { display: none; }
   .inventory-track .reorder-demo, .hero-grid > div:first-child { position: static; }
+}
+
+.reorder-demo .demo-body { min-height: 390px; }
+.inventory-track { overflow-anchor: none; }
+@media (max-width: 440px) {
+  .reorder-demo .demo-body { min-height: 455px; }
+}
+.stock-sheet .expanded-stock td { padding: 0; text-align: left; }
+.stock-calendar { margin: 0; padding: 12px 0 8px; }
+.stock-calendar figcaption, .calendar-key, .order-slip { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.stock-calendar figcaption, .calendar-key, .delivery-mark, .order-slip { font: 12px var(--font-jetbrains-mono), monospace; }
+.stock-calendar strong, .delivery-mark { color: var(--accent); }
+.calendar-days { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; margin-block: 8px 5px; }
+.calendar-days span { padding: 5px 0; background: #373831; color: var(--paper); font-size: 13px; text-align: center; }
+.calendar-days .gap-day { background: var(--accent); color: var(--ink); }
+.calendar-key { color: #cccac0; }
+.delivery-mark { margin-top: 6px; text-align: right; }
+.order-slip { margin: 0 0 8px; border: 1px solid var(--accent); padding: 9px; }
+.order-slip strong { color: var(--accent); }
+.expanded-stock, .order-slip { animation: example-in .22s ease-out; }
+.proof-strip { border-bottom: 1px solid var(--hair); }
+.proof-strip .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-block: 18px; font-size: 14px; }
+.proof-strip .mono, .sample-label { color: var(--ink-3); text-transform: uppercase; font-size: 11px; letter-spacing: .06em; }
+.proof-strip .mono { display: block; }
+.workflow-example { min-width: 0; }
+.example-copy { max-width: 620px; min-height: 254px; }
+.sample-table, .sample-message, .sample-facts { width: 100%; margin: 16px 0 10px; background: var(--paper); border-block: 1px solid var(--hair); }
+.sample-table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sample-table :is(th,td) { padding: 9px; text-align: right; border-bottom: 1px solid var(--hair); }
+.sample-table th:first-child { text-align: left; }
+.sample-table thead, .sample-facts dt { font: 12px var(--font-jetbrains-mono), monospace; }
+.example-copy mark { background: var(--accent); color: var(--ink); padding: 1px 4px; }
+.workflow-example .sample-facts > div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; margin: 0; }
+.sample-message { padding: 12px; }
+.sample-message .mono { font-size: 12px; margin-bottom: 8px; }
+.sample-note { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .proof-strip .wrap { font-size: 13px; }
+  .proof-strip .wrap p:first-child { width: 100%; }
+  .sample-table :is(th,td) { padding: 7px 4px; }
 }

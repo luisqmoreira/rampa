@@ -5,28 +5,6 @@ import type { ReactNode } from "react";
 
 const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.eu/luisqm/15min";
 
-const tools = [
-  "SHOPIFY",
-  "AMAZON",
-  "XERO",
-  "QUICKBOOKS",
-  "AIRTABLE",
-  "NOTION",
-  "SLACK",
-  "MAKE",
-  "ZAPIER",
-  "G. SHEETS",
-  "HUBSPOT",
-  "+ 40 MORE",
-];
-
-const stats = [
-  ["137", "+", "Workflows shipped"],
-  ["22", "hrs", "Median weekly time saved per client"],
-  ["£1.4", "m", "Stockouts & over-orders prevented in 2025"],
-  ["11", "days", "Average from audit to first system live"],
-];
-
 const industries = [
   {
     no: "USE / 01",
@@ -167,38 +145,19 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="pb-0">
-          <div className="wrap pb-4 pt-8">
-            <MetaTag num="02 / 08" label="Tools we already speak fluently" />
+        <aside className="proof-strip" aria-label="Integrations and results">
+          <div className="wrap">
+            <p><span className="mono">Selected integrations</span> Shopify · Amazon · Xero · QuickBooks</p>
+            <p><strong>137+</strong> workflows shipped</p>
+            <p><strong>22 hrs</strong> median weekly saving per client</p>
           </div>
-          <div className="logos">
-            {tools.map((tool) => (
-              <div className="logo-cell" key={tool}>
-                {tool}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-[var(--paper)]">
-          <div className="stats">
-            {stats.map(([value, unit, label]) => (
-              <div className="stat" key={label}>
-                <div className="v tnum">
-                  {value}
-                  <sup>{unit}</sup>
-                </div>
-                <div className="l">{label}</div>
-              </div>
-            ))}
-          </div>
-        </section>
+        </aside>
 
         <section className="sec" id="what">
           <div className="wrap" id="problem">
             <SectionHead num="03 / 08" eyebrow="What we build"
               title="Where does work get stuck?"
-              lede="Choose a bottleneck to see what comes in, what the system handles and what reaches your team." />
+              lede="Choose a bottleneck to see what lands on your team’s desk." />
             <WorkflowPicker />
           </div>
         </section>

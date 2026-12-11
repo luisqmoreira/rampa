@@ -60,16 +60,22 @@ export function ReorderDemo() {
             <tbody>
               <tr className="other-stock"><th scope="row">1179</th><td>24 days</td><td>8 days</td></tr>
               <tr className="selected-stock"><th scope="row">1180</th><td><span>6 days</span></td><td>10 days</td></tr>
+              {stage > 0 && (
+                <tr className="expanded-stock"><td colSpan={3}>
+                  <figure className="stock-calendar">
+                    <figcaption><span>Days of cover</span><strong>4-day gap</strong></figcaption>
+                    <div className="calendar-days" aria-hidden="true">
+                      {Array.from({ length: 10 }, (_, i) => <span key={i} className={i >= 6 ? "gap-day" : ""}>{i + 1}</span>)}
+                    </div>
+                    <div className="calendar-key"><span>Covered · 1–6</span><span>Gap · 7–10</span></div>
+                    <p className="delivery-mark">↑ Delivery · end of day 10</p>
+                  </figure>
+                  {stage === 2 && <div className="order-slip"><span>Draft PO · SKU 1180</span><strong>Review order</strong></div>}
+                </td></tr>
+              )}
               <tr className="other-stock"><th scope="row">1181</th><td>18 days</td><td>7 days</td></tr>
             </tbody>
           </table>
-          <div className="stock-decision">
-            <div className="cover-track" aria-hidden="true"><i /><i /></div>
-            <p>{stage === 0 ? "Stock on hand and supplier delivery times." : "Stock runs out 4 days before delivery."}</p>
-            <div className="purchase-order" aria-hidden={stage !== 2}>
-              <span>SKU 1180 · Reorder</span><strong>Awaiting approval</strong>
-            </div>
-          </div>
           <noscript>SKU 1180 has a four-day supply gap. A draft reorder is ready for approval.</noscript>
         </div>
       </section>
@@ -78,29 +84,58 @@ export function ReorderDemo() {
 }
 
 const workflows = [
-  ["Reporting", "Sales, fees and refunds sit in separate exports.", "Reconcile orders against fees and refunds by SKU.", "A Monday margin report with exceptions flagged."],
-  ["Inventory", "Stock on hand, daily sales and supplier lead times.", "Compare stock cover with the next delivery date.", "A draft reorder for the buyer to approve."],
-  ["Suppliers", "Purchase orders and supplier delivery confirmations.", "Match promised dates to open orders and flag delays.", "A follow-up list showing which supplier needs a call today."],
-  ["Invoicing", "Supplier invoices and purchase orders.", "Match line items and route discrepancies for review.", "A matched bill ready for approval in Xero."],
+  {
+    name: "Reporting", title: "Monday margin report",
+    summary: "Orders, fees and refunds reconciled by sales channel.",
+    output: <table className="sample-table"><thead><tr><th>Channel</th><th>Margin</th><th>vs last week</th></tr></thead>
+      <tbody><tr><th>Shopify</th><td>32.1%</td><td>+1.2 pts</td></tr>
+        <tr><th>Amazon</th><td>21.4%</td><td><mark>−3.8 pts</mark></td></tr></tbody></table>,
+    note: "Exception: higher fulfilment fees on Amazon."
+  },
+  {
+    name: "Inventory", title: "Purchase order draft",
+    summary: "Stock cover checked against the supplier’s lead time.",
+    output: <dl className="sample-facts"><div><dt>Item</dt><dd>SKU 1180</dd></div>
+      <div><dt>Reorder quantity</dt><dd>120 units</dd></div><div><dt>Status</dt><dd><mark>Buyer review</mark></dd></div></dl>,
+    note: "6 days of stock on hand. Supplier delivery takes 10 days."
+  },
+  {
+    name: "Suppliers", title: "Delivery follow-up",
+    summary: "An open purchase order has passed its promised delivery date.",
+    output: <div className="sample-message"><p className="mono">PO 3041 · <mark>2 days overdue</mark></p>
+      <p><strong>Email draft</strong></p><p>Hi Alex, we’re still waiting for PO 3041. Could you confirm the dispatch date and send the tracking reference?</p></div>,
+    note: "Prepared for the purchasing team to review and send."
+  },
+  {
+    name: "Invoicing", title: "Invoice match",
+    summary: "Invoice 208 matched against purchase order 3041.",
+    output: <table className="sample-table"><thead><tr><th>Line item</th><th>Ordered</th><th>Billed</th></tr></thead>
+      <tbody><tr><th>Goods</th><td>£480</td><td>£480</td></tr>
+        <tr><th>Freight</th><td>£20</td><td><mark>£35</mark></td></tr></tbody></table>,
+    note: "£15 freight variance flagged before payment approval."
+  },
 ];
 
 export function WorkflowPicker() {
   const [active, setActive] = useState(0);
-  const [title, input, action, output] = workflows[active];
+  const example = workflows[active];
   return (
     <div className="workflow-picker">
       <div className="workflow-options" style={{ "--choice": active, "--column": active % 2, "--row": Math.floor(active / 2) } as CSSProperties} role="group" aria-label="Choose a bottleneck">
         <span className="choice-marker" aria-hidden="true" />
-        {workflows.map(([name], index) => (
+        {workflows.map(({ name }, index) => (
           <button key={name} aria-pressed={index === active} aria-controls="workflow-example"
             className="focus-ring" onClick={() => setActive(index)}>{name}</button>
         ))}
       </div>
       <div className="workflow-example" id="workflow-example" aria-live="polite">
-        <div key={title} className="example-copy"><h3 className="serif">{title}</h3>
-        <dl>{[["Input", input], ["Automation", action], ["Output", output]].map(([label, detail]) => (
-          <div key={label}><dt className="mono">{label}</dt><dd>{detail}</dd></div>
-        ))}</dl></div>
+        <div key={example.name} className="example-copy">
+          <span className="sample-label mono">Sample output</span>
+          <h3 className="serif">{example.title}</h3>
+          <p>{example.summary}</p>
+          {example.output}
+          <p className="sample-note">{example.note}</p>
+        </div>
       </div>
     </div>
   );
