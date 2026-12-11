@@ -350,6 +350,22 @@
   -webkit-box-decoration-break: clone;
 }
 
+@keyframes highlight-spreadsheets {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 100px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-h .acc {
+      background: linear-gradient(var(--accent), var(--accent)) left center / 0% 100% no-repeat;
+      animation: highlight-spreadsheets auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px clamp(72px, 13vh, 120px);
+    }
+  }
+}
+
 .hero-sub {
   max-width: 46ch;
   margin-top: 28px;
